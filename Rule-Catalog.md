@@ -26,7 +26,7 @@
 | `GF042` | Scanner | Dependency vulnerability detected by `osv-scanner` (unified `SARIF` 2.1.0 ingestion) | `0` |
 | `GF043` | Scanner | Required external binary (`gitleaks` / `osv-scanner`) missing from `PATH` (`required` / `--strict-tools`) | `0` |
 | `GF050` | Workspace | `LCOV` line coverage (`lcov.info`) below required minimum threshold | `min_line_coverage` (`85%`) |
-| `GF052` | Workspace | Mutation testing score (`cargo mutants` / `stryker`) below minimum threshold | `min_mutation_score` (`95%`) |
+| `GF052` | Workspace | Mutation testing score (`cargo-mutants`, `Stryker`, `mutmut`, `gremlins`, `PITest`, `Stryker.NET`, `Infection`, `mutation_test`) below minimum threshold or vacuous report | `min_mutation_score` (`100%`) |
 | `GF060` | `Code` vs `Forme` | `.css`/`.scss` outside `Forme`, or CSS-in-JS / `style=` / `#hex` / CSS unit leak inside `Code` | `0` |
 | `GF061` | `Forme` | Raw color, magic `px`, or `!important` outside `tokens/`, or `content: "Text"` / `url(data:)` leak | `0` |
 | `GF062` | `Texte` / `i18n` | HTML in `Texte`, cross-locale key asymmetry, missing/dead `t("...")` key, or hardcoded JSX text | `0` |
@@ -37,11 +37,11 @@
 | `GF070` | Governance & Integrity | Linter bypass (`eslint-disable`, `@ts-ignore`, `#[allow]`), tampered `garde.lock`, or `AGENTS.md`/`.agents/skills/` drift (`garde sync`) | `0` |
 | `GF071` | Architecture | Inter-file dependency cycle detected via `#![no_std]` Tarjan SCC | `0` cycles |
 | `GF072` | Architecture | Declarative `[[boundaries]]` violation or Atomic Design hierarchy breach (`atoms -> molecules -> organisms`) | `0` |
-| `GF073` | KISS | Nested ternary or Law of Demeter property chain (`a.b.c.d.e`) | `0` nested ternaries / `<= 4` segments |
+| `GF073` | KISS | Nested ternary, Law of Demeter property chain (`a.b.c.d.e`), anonymous tuple exceeding `max_tuple_arity`, or unsafe module/global tuple unpacking (Rust, Python, TS/JS, C#, Dart) | `0` nested ternaries / `<= 4` segments / `<= 2` tuple arity / `0` global unpacks |
 | `GF074` | YAGNI (local) | Barrel `export *` / wildcard import, excessive boolean flags, or `TODO`/`FIXME`/`HACK` marker in `Code` | `<= 1` `bool` param |
 | `GF075` | YAGNI (global) | Behavioral contract (`trait` / `interface` / `Protocol` with methods) outside `entrypoints` having `<= 1` implementation | `>= 2` implementations |
 | `GF076` | TDD Fortress | Assertion-free test, tautological assertion (`assert!(true)`), or missing `1:1` companion test/`.stories` | `>= 1` real assertion |
 | `GF077` | Git Hygiene | Commit message violating Conventional Commits (`<type>(<scope>): <description>`) or vague summary (`wip`, `misc`) | `<= 100` chars |
 | `GF080` | Language AST (Tier 1) | Native zero-dependency AST idioms & security checks across all 23 supported languages | `0` |
-| `GF081` | Tool Configs (Tier 2) | Anti-weakening audit of tool configs (`pyproject.toml`, `ruff.toml`, `tsconfig.json`, `.hadolint.yaml`, `.shellcheckrc`, `phpstan.neon`, etc.) | `0` |
+| `GF081` | Tool Configs (Tier 2) | Anti-weakening audit of tool configs (`pyproject.toml`, `ruff.toml`, `tsconfig.json`, `mutants.toml`, `stryker*.json`, `infection.json5`, `.hadolint.yaml`, `.shellcheckrc`, `phpstan.neon`, etc.) | `0` |
 | `GF082` | Ecosystem Tools (Tier 3) | Unified diagnostics ingested from external verifiers (`ruff`, `mypy`, `oxlint`, `tsc`, `shellcheck`, `hadolint`, `yamllint`, `phpstan`, `dart analyze`, `golangci-lint`, etc.) | `0` |

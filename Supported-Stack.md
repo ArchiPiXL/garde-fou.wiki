@@ -49,3 +49,17 @@
 | `knowledge` | Obsidian vaults and pure Markdown / JSON Canvas knowledge bases |
 | `academic` | Data science & academic repositories (Jupyter `.ipynb` & Quarto `.qmd`) |
 | `software` | Full software engineering workspaces enforcing strict 6-domain segregation |
+
+
+## Mutation Testing Stack (`GF052` — `100%` Kill Rate Default)
+
+| Language | Runner | Command | Report Path | Hardened Config (`GF081`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `rust` | `cargo-mutants` | `cargo mutants --output mutants.out` | `mutants.out/outcomes.json` | `mutants.toml` |
+| `typescript` | `Stryker` | `pnpm exec stryker run` | `reports/mutation/mutation.json` | `stryker.config.json` |
+| `python` | `mutmut` | `uv run mutmut run && uv run mutmut results --json > reports/mutation/mutmut.json` | `reports/mutation/mutmut.json` | `pyproject.toml` |
+| `go` | `gremlins` | `gremlins unleash --output reports/mutation/gremlins.json` | `reports/mutation/gremlins.json` | `.gremlins.yml` |
+| `kotlin` | `PITest` | `./gradlew pitest` | `build/reports/pitest/mutations.xml` | `build.gradle.kts` |
+| `csharp` | `Stryker.NET` | `dotnet stryker --reporter json` | `StrykerOutput/reports/mutation-report.json` | `stryker-config.json` |
+| `php` | `Infection` | `vendor/bin/infection --logger-stryker=report:reports/mutation/mutation.json` | `reports/mutation/mutation.json` | `infection.json5` |
+| `dart` | `mutation_test` | `dart run mutation_test --output reports/mutation` | `reports/mutation/mutation.json` | `pubspec.yaml` |
